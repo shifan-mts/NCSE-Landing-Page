@@ -5,7 +5,7 @@ export const associationInfo = {
     department: "Department of Computer Science & Engineering",
     tagline: "Where engineers build, learn, and lead.",
     mission: "To cultivate technical excellence and collaborative spirit among computing students through events, mentorship, and real-world projects.",
-    currentBatch: "2025-2026",
+    currentBatch: "2026-2027",
     memberCount: "200+",
     eventCount: "25+",
     socials: {
