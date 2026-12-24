@@ -1,76 +1,97 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { associationInfo } from '../data';
+import HudPanel from './HudPanel';
+import { associationInfo, events } from '../data';
 
-const lineVariants = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0 },
-};
+const tickerItems = ['Hackathons', 'Workshops', 'Mentorship', 'Industry Talks'];
+
+const nameWords = associationInfo.fullName.split(' ');
+const lastWord = nameWords.pop();
+const nameStart = nameWords.join(' ');
+
+const latestBatch = events.find((batch) => batch.isCurrent) || events[0];
+const latestEvent = latestBatch.events[latestBatch.events.length - 1];
+
+const TickerGroup = () => (
+    <span className="flex flex-none items-center">
+        {[...tickerItems, ...tickerItems].map((item, index) => (
+            <span key={`${item}-${index}`} className="flex items-center">
+                <span className="px-3">{item.toUpperCase()}</span>
+                <span className="px-1">◆</span>
+            </span>
+        ))}
+    </span>
+);
+
+const Sparkline = () => (
+    <svg width="190" height="48" viewBox="0 0 190 48" className="mt-1 max-w-full" aria-hidden="true">
+        <polyline
+            points="0,40 20,34 40,38 62,24 84,28 106,16 128,20 150,8 190,4"
+            fill="none"
+            stroke="#0D9488"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+        />
+    </svg>
+);
+
+const sideCard = 'glass absolute z-10 hidden w-[236px] rounded-[18px] p-5 shadow-[0_24px_50px_rgba(13,148,136,0.22)] min-[1400px]:block';
 
 const Hero = () => {
+    const reduceMotion = useReducedMotion();
+
     return (
-        <section className="relative min-h-screen flex items-center overflow-hidden bg-background grid-bg pt-28">
-            <div className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(circle_at_top,rgba(212,160,23,0.06),transparent_62%)] pointer-events-none" />
-            <div className="absolute inset-x-0 top-1/2 h-px bg-accent/20 pointer-events-none" />
-            <div className="absolute left-1/2 top-[18%] h-[62%] w-px bg-border/40 pointer-events-none" />
-
-            <div className="container relative z-10 text-center">
+        <section className="relative !pt-[148px] !pb-0 md:!pt-[168px]">
+            <div className="relative mx-auto max-w-[1108px] px-4 sm:px-6">
                 <motion.div
-                    initial="hidden"
-                    animate="show"
-                    variants={{
-                        hidden: {},
-                        show: { transition: { staggerChildren: 0.1 } },
-                    }}
-                    className="max-w-5xl mx-auto"
+                    initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.55 }}
+                    className="relative"
                 >
-                    <motion.span
-                        variants={lineVariants}
-                        className="inline-flex font-mono text-accent text-sm tracking-widest border border-accent/40 px-3 py-1 rounded-sm mb-8"
-                    >
-                        Current Batch · {associationInfo.currentBatch}
-                    </motion.span>
+                    <HudPanel path="NCSE://HOME">
+                        <div className="px-4 pb-16 pt-14 text-center sm:pb-[76px] sm:pt-[68px] md:px-10">
+                            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-accent shadow-[0_4px_14px_rgba(13,148,136,0.12)] sm:text-sm sm:tracking-widest">
+                                <span aria-hidden="true">●</span>
+                                Current Batch · {associationInfo.currentBatch}
+                            </span>
 
-                    <motion.span variants={lineVariants} className="amber-line mx-auto mb-8" />
+                            <span className="accent-line mx-auto my-5" />
 
-                    <motion.h1 variants={lineVariants} className="mb-5">
-                        <span className="block text-foreground">NCSE</span>
-                        <span className="block text-[0.46em] md:text-[0.42em] leading-tight text-foreground mt-2">
-                            {associationInfo.fullName}
-                        </span>
-                        <span className="block text-[0.28em] md:text-[0.24em] leading-relaxed text-foreground-muted font-medium mt-3">
-                            {associationInfo.department}
-                        </span>
-                    </motion.h1>
+                            <h1 className="mb-0">
+                                <span className="hero-title">NCSE</span>
+                                <span className="mt-3 block text-[clamp(1.15rem,3.2vw,2.1rem)] font-semibold leading-snug tracking-normal text-foreground">
+                                    {nameStart} <span className="gt">{lastWord}</span>
+                                </span>
+                            </h1>
 
-                    <motion.p
-                        variants={lineVariants}
-                        className="max-w-2xl mx-auto mb-10 text-xl md:text-2xl text-foreground"
-                    >
-                        {associationInfo.tagline}
-                    </motion.p>
+                            <p className="mt-3 text-sm sm:text-base">{associationInfo.department}</p>
 
-                    <motion.div variants={lineVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link to="/events" className="btn btn-primary accent-glow">
-                            Explore Events
-                            <ArrowRight size={18} />
-                        </Link>
-                        <Link to="/board" className="btn btn-secondary">
-                            Meet the Board
-                        </Link>
-                    </motion.div>
+                            <p className="mb-7 mt-5 text-base text-foreground sm:text-lg md:text-[1.35rem]">
+                                <span className="font-mono text-accent-hover">&gt;</span> {associationInfo.tagline}
+                                <span className="cursor-blink ml-1.5 inline-block h-5 w-[10px] translate-y-0.5 bg-accent" aria-hidden="true" />
+                            </p>
 
-                    <motion.div
-                        variants={lineVariants}
-                        className="mt-10 flex flex-wrap items-center justify-center gap-3 font-mono text-sm text-foreground-muted"
-                    >
-                        <span><span className="text-accent">{associationInfo.memberCount}</span> Members</span>
-                        <span className="text-accent">·</span>
-                        <span><span className="text-accent">{associationInfo.eventCount}</span> Events</span>
-                        <span className="text-accent">·</span>
-                        <span>Founded <span className="text-accent">{associationInfo.founded}</span></span>
-                    </motion.div>
+                            <div className="mx-auto flex max-w-xs flex-col justify-center gap-3 sm:max-w-none sm:flex-row sm:gap-4">
+                                <Link to="/events" className="btn btn-primary justify-center">
+                                    Explore Events
+                                    <ArrowRight size={18} />
+                                </Link>
+                                <Link to="/board" className="btn btn-secondary justify-center">
+                                    Meet the Board
+                                </Link>
+                            </div>
+                        </div>
+
+                        <div className="hud-ticker" aria-hidden="true">
+                            <div className="hud-ticker-track">
+                                <TickerGroup />
+                                <TickerGroup />
+                            </div>
+                        </div>
+                    </HudPanel>
+
                 </motion.div>
             </div>
         </section>

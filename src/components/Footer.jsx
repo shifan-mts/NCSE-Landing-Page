@@ -1,89 +1,69 @@
-import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
+import { Github, Twitter, Instagram, Linkedin, Mail } from 'lucide-react';
 import { associationInfo } from '../data';
-import { Link } from 'react-router-dom';
+
+const INSTAGRAM_URL = 'https://www.instagram.com/ncse_2k26?lqvp=MTJ0eGJwbnNwbzlubQ==';
 
 const socialLinks = [
+    { key: 'instagram', label: 'Instagram', icon: Instagram, href: INSTAGRAM_URL },
     { key: 'github', label: 'GitHub', icon: Github, href: associationInfo.socials.github },
     { key: 'twitter', label: 'Twitter', icon: Twitter, href: associationInfo.socials.twitter },
     { key: 'linkedin', label: 'LinkedIn', icon: Linkedin, href: associationInfo.socials.linkedin },
     { key: 'email', label: 'Email', icon: Mail, href: `mailto:${associationInfo.socials.email}` },
 ];
 
-const Footer = () => {
-    return (
-        <footer className="bg-[#080D18] border-t border-border pt-16 pb-8 md:pt-20 md:pb-10 mt-auto">
-            <div className="container">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 mb-14">
-                    <div>
-                        <h3 className="font-mono text-accent text-3xl font-bold mb-5 tracking-widest">{associationInfo.name}</h3>
-                        <p className="text-base text-foreground-muted leading-relaxed mb-5">
-                            {associationInfo.mission}
-                        </p>
-                        <p className="font-mono text-sm text-foreground-dim">{associationInfo.department}</p>
-                        <a 
-                            href={`mailto:${associationInfo.socials.email}`} 
-                            className="hover:text-accent transition-colors duration-200 inline-block mt-2"
-                        >
-                            <p className="font-mono text-sm text-foreground-dim">{associationInfo.socials.email}</p>
-                        </a>
-                    </div>
+const heading = 'mb-5 font-mono text-sm uppercase tracking-widest text-white';
 
-                    <div>
-                        <h4 className="text-foreground font-mono uppercase tracking-widest mb-6 text-sm">Quick Links</h4>
-                        <ul className="list-none flex flex-col gap-4 p-0 m-0">
-                            <li><Link to="/" className="text-foreground-muted no-underline hover:text-accent">Home</Link></li>
-                            <li><Link to="/events" className="text-foreground-muted no-underline hover:text-accent">Events</Link></li>
-                            <li><Link to="/board" className="text-foreground-muted no-underline hover:text-accent">Board</Link></li>
-                            <li><Link to="/about" className="text-foreground-muted no-underline hover:text-accent">About</Link></li>
-                            <li><Link to="/contact" className="text-foreground-muted no-underline hover:text-accent">Contact</Link></li>
-                        </ul>
-                    </div>
+const Footer = () => (
+    <footer className="site-footer relative z-10 mt-auto overflow-hidden pt-12 pb-4">
+        <div className="pointer-events-none absolute -right-24 -top-44 h-[400px] w-[600px] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.28),transparent)]" />
 
-                    <div>
-                        <h4 className="text-foreground font-mono uppercase tracking-widest mb-6 text-sm">Connect</h4>
-                        <p className="text-foreground-muted text-base mb-6">
-                            Follow updates, projects, workshops, and chapter announcements.
-                        </p>
-                        <div className="flex gap-4">
-                            {socialLinks.filter((link) => link.href).map(({ key, label, icon: Icon, href }) => (
-                                <a
-                                    key={key}
-                                    href={href}
-                                    aria-label={label}
-                                    target={key === 'email' ? undefined : '_blank'}
-                                    rel={key === 'email' ? undefined : 'noreferrer'}
-                                    className="w-11 h-11 rounded border border-border bg-surface/60 flex items-center justify-center text-foreground-dim transition-all hover:text-accent hover:border-accent hover:-translate-y-1"
-                                >
-                                    <Icon size={19} />
-                                </a>
-                            ))}
-                        </div>
-                    </div>
+        {/* same width as the navigation bar and hero box */}
+        <div className="relative mx-auto max-w-[1108px] px-6">
+            <div className="grid grid-cols-1 items-center gap-8 text-center md:grid-cols-[1.2fr_1fr] md:gap-24 md:text-left">
+                <div className="mx-auto w-fit max-w-full text-center md:mx-0">
+                    <img src="/images/ncse-logo.png" alt="NCSE logo" className="mx-auto mb-4 block h-24 w-24 rounded-full ring-2 ring-[#5EEAD4]/40" />
+                    <p className="mb-4 w-0 min-w-full text-[0.95rem] leading-relaxed text-[#A5D5D0]">To cultivate technical excellence and collaboration among students through events, mentorship, and projects.</p>
+                    <p className="font-mono text-sm text-[#7FB5B0]">{associationInfo.department}</p>
+                    <a href={`mailto:${associationInfo.socials.email}`} className="mt-2 inline-block font-mono text-sm text-[#7FB5B0] no-underline transition-colors hover:text-[#5EEAD4]">
+                        {associationInfo.socials.email}
+                    </a>
                 </div>
 
-                <div className="border-t border-border/70 pt-7 text-center font-mono text-foreground-dim text-sm flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div>
-                        <span>&copy; {new Date().getFullYear()} {associationInfo.name}</span>
-                        <span className="text-accent mx-2">·</span>
-                        <span>{associationInfo.college}</span>
-                        <span className="text-accent mx-2">·</span>
-                        <span>All rights reserved</span>
-                    </div>
-                    <div className="text-xs md:text-sm">
-                        Made with <span className="text-accent">❤️</span>  by{' '}
-                        <a
-                            href="https://www.linkedin.com/in/shifan-mts/"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-accent hover:underline transition-colors no-underline font-semibold"
-                        >
-                            Mohamed Shifan A
-                        </a>
+                <div className="md:max-w-sm md:justify-self-end">
+                    <h4 className={heading}>Connect</h4>
+                    <p className="mb-5 text-[0.95rem] leading-relaxed text-[#A5D5D0]">
+                        Follow updates, projects, workshops, and chapter announcements.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-4 md:justify-start">
+                        {socialLinks.filter((link) => link.href).map(({ key, label, icon: Icon, href }) => (
+                            <a
+                                key={key}
+                                href={href}
+                                aria-label={label}
+                                target={key === 'email' ? undefined : '_blank'}
+                                rel={key === 'email' ? undefined : 'noreferrer'}
+                                className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-[#5EEAD4]/40 bg-white/5 text-[#5EEAD4] transition-all duration-300 hover:-translate-y-1 hover:rounded-full hover:bg-[#5EEAD4] hover:text-[#06353A] hover:shadow-[0_0_22px_rgba(94,234,212,0.55)]"
+                            >
+                                <Icon size={19} className="transition-transform duration-300 group-hover:scale-110" />
+                            </a>
+                        ))}
                     </div>
                 </div>
             </div>
-        </footer>
-    );
-};
+
+            <div className="mt-8 flex flex-col items-center gap-1 border-t border-[#5EEAD4]/20 pt-4 text-center font-mono text-xs text-[#7FB5B0]">
+                <p className="m-0">
+                    &copy; {new Date().getFullYear()} {associationInfo.name} · {associationInfo.college} · All rights reserved
+                </p>
+                <p className="m-0 whitespace-nowrap">
+                    Made with <span className="text-[#5EEAD4]">❤️</span> by{' '}
+                    <a href="https://www.linkedin.com/in/shifan-mts/" target="_blank" rel="noreferrer" className="font-semibold text-[#5EEAD4] no-underline hover:underline">
+                        Mohamed Shifan A
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+);
 
 export default Footer;

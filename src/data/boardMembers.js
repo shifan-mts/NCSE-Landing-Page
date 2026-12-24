@@ -1,7 +1,201 @@
 export const boardMembers = [
   {
-    batch: "2025-2026",
+    batch: "2026-2027",
     isCurrent: true,
+    members: [
+      {
+        id: "mem-048",
+        name: "Aiswarya P",
+        role: "President",
+        team: "Core Board",
+        bio: "Leads NCSE vision, strategic planning, and overall association growth.",
+        photo: "/images/board/2024-2025/Aiswarya P_.jpg",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/aiswarya-p-579b70320/",
+        },
+      },
+      {
+        id: "mem-049",
+        name: "Nithiyaganesh S",
+        role: "Vice President",
+        team: "Core Board",
+        bio: "Supports the president and manages association operations.",
+        photo: "/images/board/2025-2026/nithyGanesh.png",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/nithiyaganesh-s-70996935a/",
+        },
+      },
+      {
+        id: "mem-050",
+        name: "Dhanalakshmi M",
+        role: "Secretary",
+        team: "Administration",
+        bio: "Handles communication and organizational activities.",
+        photo: "/images/board/2026-2027/dhanalakshmi.jpeg",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/dhanalakshmim2005/",
+        },
+      },
+      {
+        id: "mem-051",
+        name: "Sowmya V",
+        role: "Joint Secretary",
+        team: "Administration",
+        bio: "Supports secretary tasks and internal coordination.",
+        photo: "/images/board/2026-2027/sowmya.jpeg",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/sowmya-v-2b538a365?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        },
+      },
+      {
+        id: "mem-052",
+        name: "Praveen Kumar D",
+        role: "Treasurer",
+        team: "Finance",
+        bio: "Manages accounts, budgets, and financial planning.",
+        photo: "/images/board/2026-2027/praveen.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/in/praveen-kumar-d-12b896295?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+        },
+      },
+      {
+        id: "mem-053",
+        name: "Joshua J",
+        role: "Joint Treasurer",
+        team: "Finance",
+        bio: "Assists in financial management and budgeting.",
+        photo: "/images/board/2026-2027/joshua.jpeg",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/joshua-j-222a0837b",
+        },
+      },
+      {
+        id: "mem-054",
+        name: "Rishika T M",
+        role: "Web & Design Head",
+        team: "Web & Design",
+        bio: "Leads web development and design activities.",
+        photo: "/images/board/2026-2027/rishika.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/in/rishika-t-m-7a715934b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        },
+      },
+      {
+        id: "mem-055",
+        name: "Senthamizh Selvi I",
+        role: "Web & Design Member",
+        team: "Web & Design",
+        bio: "Supports web development and design work.",
+        photo: "/images/board/2026-2027/senthamizhselvi.jpeg",
+        socials: {
+          linkedin:"https://linkedin.com/in/senthamizh-selvi-i-298451359"
+        },
+      },
+      {
+        id: "mem-056",
+        name: "Divya Sri M",
+        role: "Outreach Head",
+        team: "Outreach",
+        bio: "Handles outreach programs and external communications.",
+        photo: "/images/board/2026-2027/divya.jpeg",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/divya-sri-b3675a413?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        },
+      },
+      {
+        id: "mem-057",
+        name: "Muthushreeya K",
+        role: "Student Coordinator",
+        team: "Student Affairs",
+        bio: "Coordinates student participation and engagement.",
+        photo: "/images/board/2026-2027/muthushreeya.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/login/"
+        },
+      },
+      {
+        id: "mem-058",
+        name: "Nandini J",
+        role: "Student Coordinator",
+        team: "Student Affairs",
+        bio: "Supports event coordination and student communication.",
+        photo: "/images/board/2025-2026/nandini.png",
+        socials: {
+          linkedin: "https://www.linkedin.com/in/nandu-codes/",
+        },
+      },
+      {
+        id: "mem-059",
+        name: "Kowsalya E",
+        role: "Executive Member",
+        team: "Operations",
+        bio: "Supports planning, logistics, and execution of activities.",
+        photo: "/images/board/2026-2027/kowsalya.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/in/e-kowsalya-a6707937b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        },
+      },
+      {
+        id: "mem-060",
+        name: "Madhumitha J",
+        role: "Executive Member",
+        team: "Operations",
+        bio: "Supports planning, logistics, and execution of activities.",
+        photo: "/images/board/2026-2027/madhu.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/in /madhumitha-j-98416b3a0"
+        },
+      },
+      {
+        id: "mem-061",
+        name: "Divya V",
+        role: "Executive Member",
+        team: "Operations",
+        bio: "Supports planning, logistics, and execution of activities.",
+        photo: "/images/board/2026-2027/divyavelu.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/in/divya-v-02a35a34a?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        },
+      },
+      {
+        id: "mem-062",
+        name: "Rohit Gurung R",
+        role: "Executive Member",
+        team: "Operations",
+        bio: "Supports planning, logistics, and execution of activities.",
+        photo: "/images/board/2026-2027/rohit.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/login/"
+        },
+      },
+      {
+        id: "mem-063",
+        name: "Varsha D",
+        role: "Executive Member",
+        team: "Operations",
+        bio: "Supports planning, logistics, and execution of activities.",
+        photo: "/images/board/2026-2027/varsha.png",
+        socials: {
+          linkedin:"https://www.linkedin.com/in/varsha-undefined-a59b67451"
+        },
+      },
+      {
+        id: "mem-064",
+        name: "Yazhini Nandhitha K",
+        role: "Executive Member",
+        team: "Operations",
+        bio: "Supports planning, logistics, and execution of activities.",
+        photo: "/images/board/2026-2027/yaazhini.jpeg",
+        socials: {
+          linkedin:"https://www.linkedin.com/in/yazhini-nandhitha-k-a2a92b398?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+        },
+      },
+    ],
+  },
+
+  {
+    batch: "2025-2026",
+    isCurrent: false,
     members: [
       {
         id: "mem-001",
@@ -114,7 +308,7 @@ export const boardMembers = [
         role: "Outreach Head",
         team: "Outreach",
         bio: "Builds collaborations, external relations, and community engagement programs.",
-        photo: "/images/board/2025-2026/Aiswarya.jpg",
+        photo: "/images/board/2024-2025/Aiswarya P_.jpg",
         socials: {
           linkedin: "https://www.linkedin.com/in/aiswarya-p-579b70320/",
         },
@@ -194,7 +388,7 @@ export const boardMembers = [
         role: "Executive Member",
         team: "Operations",
         bio: "Assists in execution, volunteer support, and event coordination.",
-        photo: "/images/member17.png",
+        photo: "/images/board/2026-2027/divya.jpeg",
         socials: {
           linkedin:
             "https://www.linkedin.com/in/divya-sri-m-5333aa39b/?skipRedirect=true",

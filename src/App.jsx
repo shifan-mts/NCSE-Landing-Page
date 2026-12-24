@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import Aurora from './components/Aurora';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
@@ -18,10 +19,11 @@ function ScrollToTop() {
 
 function App() {
     return (
-        <div className="flex flex-col min-h-screen bg-background text-foreground grid-bg">
+        <div className="relative flex flex-col min-h-screen text-foreground">
+            <Aurora />
             <ScrollToTop />
             <Navbar />
-            <main className="flex-grow">
+            <main className="relative z-10 flex-grow">
                 <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/events" element={<Events />} />

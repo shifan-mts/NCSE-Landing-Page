@@ -1,7 +1,53 @@
 export const events = [
   {
-    batch: "2025-2026",
+    batch: "2026-2027",
     isCurrent: true,
+    events: [
+      {
+        id: "evt-020",
+        title: "IDEATHON 1.0 INFINOVA",
+        date: "September 16, 2026",
+        description: "An intercollege presentation event by NCSE and in association with IE(I) in the theme of six power stones that ignite the curious minds.",
+        images: ["/images/events/2026-2027/Ideathon 1.0.jpeg"],
+        category: "Presentation",
+        status: "Completed",
+        batch: "2026-2027",
+      },
+      {
+        id: "evt-021",
+        title: "BEHIND THE MASK",
+        date: "October 07, 2026",
+        description: "An online event of Technovanza '26, the inter-collegiate national level technical symposium. Play, think, solve and win as you unmask the unknown.",
+        images: ["/images/events/2026-2027/behind-the-mask.jpeg"],
+        category: "Online Event",
+        status: "Completed",
+        batch: "2026-2027",
+      },
+      {
+        id: "evt-022",
+        title: "PROMPT RUSH",
+        date: "October 10, 2026",
+        description: "An AI prompting event of Technovanza '26 with the motto Prompt, Think, Create: better prompts, better ideas, higher productivity and bigger possibilities.",
+        images: ["/images/events/2026-2027/prompt-rush.png"],
+        category: "Technical Event",
+        status: "Completed",
+        batch: "2026-2027",
+      },
+      {
+        id: "evt-023",
+        title: "MINDSPARK",
+        date: "October 10, 2026",
+        description: "A paper presentation event of Technovanza '26 for teams of two, with 10 minutes to present. Ignite ideas, inspire future.",
+        images: ["/images/events/2026-2027/mindspark.jpeg"],
+        category: "Presentation",
+        status: "Completed",
+        batch: "2026-2027",
+      },
+    ],
+  },
+  {
+    batch: "2025-2026",
+    isCurrent: false,
     events: [
       {
         id: "evt-017",
@@ -23,7 +69,7 @@ export const events = [
         date: "March 13, 2026",
         description: "An interactive technical quiz conducted on the Wayground platform covering DSA, OOPS, DBMS, Java, and Python. The event featured gamified competition elements and multiple rounds to enhance problem-solving, speed, and decision-making skills.",
         images: [
-        '/images/events/2025-2026/Ctrl+Quiz/2.png'
+          "/images/events/2025-2026/Ctrl+Quiz/2.png",
         ],
         category: "Competition",
         status: "Completed",
@@ -35,12 +81,12 @@ export const events = [
         date: "April 7, 2026",
         description: "A two-round technical event featuring Guess the Technical Word and Code Swap Challenge. It focused on analytical thinking, teamwork, coding collaboration, and problem-solving under constraints.",
         images: [
-          '/images/events/2025-2026/TermiNerds/3.png'
+          "/images/events/2025-2026/TermiNerds/3.png",
         ],
         category: "Competition",
         status: "Completed",
         batch: "2025-2026",
-      }
+      },
     ],
   },
   {
@@ -50,9 +96,11 @@ export const events = [
       {
         id: "evt-001",
         title: "NCSE Inaugural Function",
-        date: "2023",
+        date: "September 20, 2023",
         description: "The inauguration ceremony of NCSE for the academic year with chief guest address, badge distribution, and the launch of yearly activities.",
-        images: ["/images/events/2023-2024/inaugration.jpeg"],
+        images: [
+          "/images/events/2023-2024/inaugration.jpeg",
+        ],
         category: "Ceremony",
         status: "Completed",
         batch: "2023-2024",
@@ -62,7 +110,9 @@ export const events = [
         title: "BIWIZARD QUIZZITCH",
         date: "February 16, 2024",
         description: "A multi-round technical contest combining coding, riddles, brain teasers, and quiz challenges to test multitasking skills.",
-        images: ["/images/events/2023-2024/BIWIZARD QUIZZITCH/event1.jpeg"],
+        images: [
+          "/images/events/2023-2024/BIWIZARD QUIZZITCH/event1.jpeg",
+        ],
         category: "Competition",
         status: "Completed",
         batch: "2023-2024",
@@ -72,7 +122,9 @@ export const events = [
         title: "FRONTEND MASTERS",
         date: "February 17, 2024",
         description: "A web design competition where participants created creative websites showcasing frontend development and UI skills.",
-        images: ["/images/events/2023-2024/FRONTEND MASTERS/image7.jpeg"],
+        images: [
+          "/images/events/2023-2024/FRONTEND MASTERS/image7.jpeg",
+        ],
         category: "Competition",
         status: "Completed",
         batch: "2023-2024",
@@ -82,7 +134,9 @@ export const events = [
         title: "STORYBOARD",
         date: "March 06, 2024",
         description: "An online poster-making event based on the theme Growing Computer Trends, judged on creativity and originality.",
-        images: ["/images/events/2023-2024/STORYBOARD/image10.jpeg"],
+        images: [
+          "/images/events/2023-2024/STORYBOARD/image10.jpeg",
+        ],
         category: "Creative Event",
         status: "Completed",
         batch: "2023-2024",
@@ -92,7 +146,9 @@ export const events = [
         title: "CROSSME",
         date: "March 11, 2024",
         description: "A crossword puzzle competition for first-year students to improve vocabulary, logic, and thinking speed.",
-        images: ["/images/events/2023-2024/CROSSME/image13.jpeg"],
+        images: [
+          "/images/events/2023-2024/CROSSME/image13.jpeg",
+        ],
         category: "Competition",
         status: "Completed",
         batch: "2023-2024",
@@ -100,9 +156,11 @@ export const events = [
       {
         id: "evt-006",
         title: "MINI PROJECT EXHIBITION",
-        date: "March 06, 2024",
+        date: "April 06, 2024",
         description: "Third-year students presented innovative mini projects focused on real-world problem solving and technical creativity.",
-        images: ["/images/events/2023-2024/MINI PROJECT EXHIBITION/image14.jpeg"],
+        images: [
+          "/images/events/2023-2024/MINI PROJECT EXHIBITION/image14.jpeg",
+        ],
         category: "Exhibition",
         status: "Completed",
         batch: "2023-2024",
@@ -112,14 +170,15 @@ export const events = [
         title: "NCSE Valedictory",
         date: "April 06, 2024",
         description: "The closing ceremony of the academic year celebrating achievements, winners, and successful completion of NCSE events.",
-        images: ["/images/events/2023-2024/NCSE Valedictory/image19.png"],
+        images: [
+          "/images/events/2023-2024/NCSE Valedictory/image19.png",
+        ],
         category: "Ceremony",
         status: "Completed",
         batch: "2023-2024",
       },
     ],
   },
-
   {
     batch: "2022-2023",
     isCurrent: false,
@@ -127,9 +186,11 @@ export const events = [
       {
         id: "evt-008",
         title: "NCSE Inaugural Function",
-        date: "2022",
+        date: "September 7, 2022",
         description: "Opening ceremony of NCSE for the academic year introducing plans, activities, and student leadership.",
-        images: ["/images/events/2022-2023/image1.jpeg"],
+        images: [
+          "/images/events/2022-2023/image1.jpeg",
+        ],
         category: "Ceremony",
         status: "Completed",
         batch: "2022-2023",
@@ -139,7 +200,9 @@ export const events = [
         title: "CODE INFINITY",
         date: "September 16-19, 2022",
         description: "A three-round coding contest testing programming logic, coding speed, and technical problem-solving abilities.",
-        images: ["/images/events/2022-2023/image34.jpeg"],
+        images: [
+          "/images/events/2022-2023/image34.jpeg",
+        ],
         category: "Competition",
         status: "Completed",
         batch: "2022-2023",
@@ -149,7 +212,9 @@ export const events = [
         title: "WEB MANIA AND BRAIN TEASER",
         date: "March 06 & 08, 2023",
         description: "A web development challenge using HTML and CSS combined with brain teaser rounds to test creativity and logic.",
-        images: ["/images/events/2022-2023/image3.jpeg"],
+        images: [
+          "/images/events/2022-2023/image3.jpeg",
+        ],
         category: "Competition",
         status: "Completed",
         batch: "2022-2023",
@@ -159,14 +224,15 @@ export const events = [
         title: "PRESENTILIA",
         date: "March 13, 2023",
         description: "A paper presentation event where participants discussed Pros and Cons of Technological Growth.",
-        images: ["/images/events/2022-2023/image4.jpeg"],
+        images: [
+          "/images/events/2022-2023/image4.jpeg",
+        ],
         category: "Presentation",
         status: "Completed",
         batch: "2022-2023",
       },
     ],
   },
-
   {
     batch: "2021-2022",
     isCurrent: false,
@@ -174,9 +240,11 @@ export const events = [
       {
         id: "evt-012",
         title: "NCSE Inaugural Function",
-        date: "2021",
+        date: "December 22, 2021",
         description: "Academic year inauguration ceremony introducing NCSE goals, office bearers, and event roadmap.",
-        images: ["/images/events/2021-2022/21image1.jpeg"],
+        images: [
+          "/images/events/2021-2022/21image1.jpeg",
+        ],
         category: "Ceremony",
         status: "Completed",
         batch: "2021-2022",
@@ -186,18 +254,10 @@ export const events = [
         title: "CODING CONTEST",
         date: "March 28-30, 2022",
         description: "A three-round coding event including scenario coding, blind coding, and debugging challenges.",
-        images: ["/images/events/2021-2022/21image2.jpeg"],
+        images: [
+          "/images/events/2021-2022/21image2.jpeg",
+        ],
         category: "Competition",
-        status: "Completed",
-        batch: "2021-2022",
-      },
-      {
-        id: "evt-014",
-        title: "POSTER MAKING COMPETITION",
-        date: "March 08, 2022",
-        description: "Students created posters on given topics using slogans, creativity, and design skills.",
-        images: ["/images/events/2021-2022/21image3.jpeg"],
-        category: "Creative Event",
         status: "Completed",
         batch: "2021-2022",
       },
@@ -206,8 +266,22 @@ export const events = [
         title: "DEBATE",
         date: "April 06-07, 2022",
         description: "A structured debate competition where teams argued on spot topics through multiple elimination rounds.",
-        images: ["/images/events/2021-2022/21image4.jpeg"],
+        images: [
+          "/images/events/2021-2022/21image4.jpeg",
+        ],
         category: "Debate",
+        status: "Completed",
+        batch: "2021-2022",
+      },
+      {
+        id: "evt-014",
+        title: "POSTER MAKING COMPETITION",
+        date: "April 08, 2022",
+        description: "Students created posters on given topics using slogans, creativity, and design skills.",
+        images: [
+          "/images/events/2021-2022/21image3.jpeg",
+        ],
+        category: "Creative Event",
         status: "Completed",
         batch: "2021-2022",
       },
@@ -216,7 +290,9 @@ export const events = [
         title: "CONCENTRATA",
         date: "May 27, 2022",
         description: "A team-based video quiz event with multiple rounds designed to test concentration and teamwork.",
-        images: ["/images/events/2021-2022/21image5.jpeg"],
+        images: [
+          "/images/events/2021-2022/21image5.jpeg",
+        ],
         category: "Competition",
         status: "Completed",
         batch: "2021-2022",

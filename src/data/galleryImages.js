@@ -1,19 +1,19 @@
 export const inauguralImages = [
     {
-        src: '/images/Gallery/IMG_7807.png',
-        caption: 'NCSE Inauguration Ceremony, Batch 2025-2026',
+        src: 'public/images/Gallery/IMG_0550.jpg',
+        caption: 'NCSE Inauguration Ceremony, Batch 2026-2027',
     }, 
     {
-        src: '/images/Gallery/IMG_0550.png',
-        caption: 'NCSE Inauguration Ceremony, Batch 2025-2026',
+        src: 'public/images/Gallery/IMG_4997.jpg',        
+        caption: 'NCSE Inauguration Ceremony, Batch 2026-2027',
     },
     {
-        src: '/images/Gallery/IMG_4997.jpg',
-        caption: 'NCSE Inauguration Ceremony, Batch 2025-2026',
+        src: 'public/images/Gallery/IMG_7807.jpg' ,
+        caption: 'NCSE Inauguration Ceremony, Batch 2026-2027',
     },
      {
-        src: '/images/Gallery/IMG_4965.jpg',
-        caption: 'NCSE Inauguration Ceremony, Batch 2025-2026',
+        src: 'public/images/Gallery/IMG_4965.jpg',
+        caption: 'NCSE Inauguration Ceremony, Batch 2026-2027',
     },
 ];
 

@@ -1,233 +1,158 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { AlertCircle, CheckCircle, Github, Linkedin, Mail, MapPin } from 'lucide-react';
-import clsx from 'clsx';
-import { associationInfo } from '../data';
+import { motion } from 'framer-motion';
+import { Mail, MapPin, Instagram, Linkedin } from 'lucide-react';
 
-const inputClass = (hasError) => clsx(
-    'w-full bg-surface border rounded px-4 py-3.5 text-foreground placeholder-foreground-dim transition-all',
-    'focus:outline focus:outline-2 focus:outline-accent focus:border-accent',
-    hasError ? 'border-accent' : 'border-border'
+const CONTACT_EMAIL = 'ncse@jerusalemengg.ac.in';
+
+const INSTAGRAM_URL =
+    'https://www.instagram.com/ncse_2k26?lqvp=MTJ0eGJwbnNwbzlubQ==';
+
+const LINKEDIN_URL = 'https://www.linkedin.com/school/jerusalem-college-of-engineering---india/';
+
+const COLLEGE_ADDRESS =
+    'Jerusalem College of Engineering, Velachery Main Road, Narayanapuram, Pallikaranai, Chennai - 600100';
+
+const MAP_LINK =
+    'https://www.google.com/maps/search/?api=1&query=Jerusalem+College+of+Engineering+Pallikaranai+Chennai';
+
+const MAP_EMBED =
+    'https://maps.google.com/maps?q=Jerusalem%20College%20of%20Engineering%2C%20Pallikaranai%2C%20Chennai&z=16&output=embed';
+
+const cardClass =
+    'group relative overflow-hidden rounded-3xl bg-white/60 border border-white/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-white/90 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent no-underline';
+
+// Light streak that sweeps across a card on hover
+const Shine = () => (
+    <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white to-transparent transition-all duration-700 group-hover:left-[130%] motion-reduce:hidden"
+    />
+);
+
+const SocialButton = ({ icon: Icon, label, href, fill }) => (
+    <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`${cardClass} flex items-center justify-start gap-5 p-6 sm:justify-center sm:gap-3 sm:p-4`}
+    >
+        <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-accent sm:h-10 sm:w-10 text-white transition-all duration-300 group-hover:scale-105 ${fill}`}>
+            <Icon size={20} />
+        </span>
+        <span className="text-foreground text-sm font-medium tracking-widest">
+            {label}
+        </span>
+    </a>
 );
 
 const Contact = () => {
-    const [formData, setFormData] = useState({ name: '', email: '', subject: 'General Inquiry', message: '' });
-    const [errors, setErrors] = useState({});
-    const [isSubmitted, setIsSubmitted] = useState(false);
-
-    const validate = () => {
-        const newErrors = {};
-        if (!formData.name.trim()) newErrors.name = 'Name is required';
-        if (!formData.email.trim()) {
-            newErrors.email = 'Email is required';
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-            newErrors.email = 'Invalid email address';
-        }
-        if (!formData.message.trim()) newErrors.message = 'Message is required';
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        if (validate()) {
-            setTimeout(() => setIsSubmitted(true), 800);
-        }
-    };
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-        if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: null });
-    };
-
     return (
-        <div className="bg-background min-h-screen pt-32 pb-20 relative overflow-hidden grid-bg">
-            <div className="container relative z-10">
-                <div className="mb-14">
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                    >
-                        <div className="flex items-center gap-5 mb-4">
-                            <span className="amber-line" />
-                            <h1 className="mb-0">Get In Touch</h1>
-                        </div>
-                        <p className="text-lg max-w-2xl">
-                            Have a question, collaboration idea, membership request, or event proposal? Send it to the NCSE board.
-                        </p>
-                    </motion.div>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.15 }}
-                        className="flex flex-col gap-5"
-                    >
-                        <h2 className="text-2xl font-bold mb-1">Contact Information</h2>
-                        <p className="mb-3">Reach the chapter through official channels or visit the department office.</p>
-
-                        <a href={`mailto:${associationInfo.socials.email}`} className="glass p-5 md:p-6 rounded flex items-center gap-5 hover:border-accent transition-all group no-underline">
-                            <div className="w-12 h-12 rounded bg-accent/10 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-background transition-colors">
-                                <Mail size={23} />
-                            </div>
-                            <div>
-                                <h4 className="text-foreground font-semibold text-lg">Email Us</h4>
-                                <p className="text-foreground-muted text-base">{associationInfo.socials.email}</p>
-                            </div>
-                        </a>
-
-                        <a href={associationInfo.socials.linkedin} target="_blank" rel="noreferrer" className="glass p-5 md:p-6 rounded flex items-center gap-5 hover:border-accent transition-all group no-underline">
-                            <div className="w-12 h-12 rounded bg-accent/10 text-accent flex items-center justify-center group-hover:bg-accent group-hover:text-background transition-colors">
-                                <Linkedin size={23} />
-                            </div>
-                            <div>
-                                <h4 className="text-foreground font-semibold text-lg">LinkedIn</h4>
-                                <p className="text-foreground-muted text-base">Connect with our professional network</p>
-                            </div>
-                        </a>
-
-                       
-
-                        <a href="https://maps.app.goo.gl/ePLThBMmAFJsmm328"  target="_blank" rel="noreferrer"><div className="glass p-5 md:p-6 rounded flex items-center gap-5">
-                            <div className="w-12 h-12 rounded bg-accent/10 text-accent flex items-center justify-center">
-                                <MapPin size={23} />
-                            </div>
-                            <div>
-                                <h4 className="text-foreground font-semibold text-lg">Location</h4>
-                                <p className="text-foreground-muted text-base">{associationInfo.college}</p>
-                            </div>
-                        </div></a>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.25 }}
-                        className="glass p-6 md:p-10 rounded shadow-xl"
-                    >
-                        <AnimatePresence mode="wait">
-                            {isSubmitted ? (
-                                <motion.div
-                                    key="success"
-                                    initial={{ opacity: 0, scale: 0.96 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.96 }}
-                                    className="h-full flex flex-col items-center justify-center text-center py-10"
-                                >
-                                    <CheckCircle size={78} className="text-accent mb-6" />
-                                    <h3 className="text-3xl font-bold text-foreground mb-4">Message Sent</h3>
-                                    <p className="text-foreground-muted text-lg mb-8">
-                                        Thanks for reaching out. The NCSE board has received your message and will respond soon.
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => {
-                                            setIsSubmitted(false);
-                                            setFormData({ name: '', email: '', subject: 'General Inquiry', message: '' });
-                                        }}
-                                        className="btn btn-primary"
-                                    >
-                                        Send Another Message
-                                    </button>
-                                </motion.div>
-                            ) : (
-                                <form key="form" onSubmit={handleSubmit} className="flex flex-col gap-6">
-                                    <h2 className="text-2xl font-bold mb-0">Send a Message</h2>
-
-                                    <div>
-                                        <label htmlFor="name" className="block font-mono text-foreground-muted text-sm mb-2">Your Name</label>
-                                        <input
-                                            id="name"
-                                            type="text"
-                                            name="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            className={inputClass(errors.name)}
-                                            placeholder="John Doe"
-                                            aria-invalid={Boolean(errors.name)}
-                                            aria-describedby={errors.name ? 'name-error' : undefined}
-                                        />
-                                        {errors.name && (
-                                            <p id="name-error" className="font-mono text-accent text-xs mt-2 flex items-center gap-1">
-                                                <AlertCircle size={14} /> {errors.name}
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <label htmlFor="email" className="block font-mono text-foreground-muted text-sm mb-2">Email Address</label>
-                                        <input
-                                            id="email"
-                                            type="email"
-                                            name="email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            className={inputClass(errors.email)}
-                                            placeholder="john@example.com"
-                                            aria-invalid={Boolean(errors.email)}
-                                            aria-describedby={errors.email ? 'email-error' : undefined}
-                                        />
-                                        {errors.email && (
-                                            <p id="email-error" className="font-mono text-accent text-xs mt-2 flex items-center gap-1">
-                                                <AlertCircle size={14} /> {errors.email}
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <div>
-                                        <label htmlFor="subject" className="block font-mono text-foreground-muted text-sm mb-2">Subject</label>
-                                        <select
-                                            id="subject"
-                                            name="subject"
-                                            value={formData.subject}
-                                            onChange={handleChange}
-                                            className={inputClass(false)}
-                                        >
-                                            <option value="General Inquiry">General Inquiry</option>
-                                            <option value="Join as Member">Join as Member</option>
-                                            <option value="Event Collaboration">Event Collaboration</option>
-                                            <option value="Sponsorship">Sponsorship</option>
-                                            <option value="Feedback">Feedback</option>
-                                        </select>
-                                    </div>
-
-                                    <div>
-                                        <label htmlFor="message" className="block font-mono text-foreground-muted text-sm mb-2">Message</label>
-                                        <textarea
-                                            id="message"
-                                            name="message"
-                                            value={formData.message}
-                                            onChange={handleChange}
-                                            rows="5"
-                                            className={clsx(inputClass(errors.message), 'resize-none')}
-                                            placeholder="How can we help?"
-                                            aria-invalid={Boolean(errors.message)}
-                                            aria-describedby={errors.message ? 'message-error' : undefined}
-                                        />
-                                        {errors.message && (
-                                            <p id="message-error" className="font-mono text-accent text-xs mt-2 flex items-center gap-1">
-                                                <AlertCircle size={14} /> {errors.message}
-                                            </p>
-                                        )}
-                                    </div>
-
-                                    <motion.button
-                                        whileHover={{ y: -1 }}
-                                        whileTap={{ scale: 0.98 }}
-                                        type="submit"
-                                        className="btn btn-primary w-full py-4 text-base"
-                                    >
-                                        Send Message
-                                    </motion.button>
-                                </form>
-                            )}
-                        </AnimatePresence>
-                    </motion.div>
-                </div>
+        <section id="contact" className="min-h-screen pt-28 md:pt-40 pb-20 px-4 md:px-6">
+            {/* Heading */}
+            <div className="text-center mb-14">
+                <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+                    Contact Us
+                </h1>
+                <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-accent" />
             </div>
-        </div>
+
+            <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
+                {/* Left card */}
+                <motion.div
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6 }}
+                    className="lg:col-span-3 glass rounded-[40px] p-6 md:p-10 flex flex-col gap-8
+                    shadow-[0_0_50px_rgba(20,184,166,0.15)]"
+                >
+                    {/* Logo and name */}
+                    <div className="flex flex-col sm:flex-row items-center gap-6 md:gap-8">
+                        <motion.img
+                            src="/images/ncse-logo.png"
+                            alt="NCSE logo"
+                            className="w-36 h-36 flex-none rounded-full object-contain"
+                            animate={{
+                                boxShadow: [
+                                    '0 0 10px rgba(217,70,239,0.25)',
+                                    '0 0 26px rgba(59,130,246,0.45)',
+                                    '0 0 10px rgba(217,70,239,0.25)',
+                                ],
+                            }}
+                            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                        />
+
+                        <div className="text-center sm:text-left">
+                            <h2 className="text-2xl md:text-3xl font-extrabold text-accent leading-tight">
+                                ASSOCIATION OF
+                                <br />
+                                COMPUTER ENGINEERS
+                            </h2>
+                            <p className="mt-3 text-[10px] md:text-xs font-bold tracking-[4px] text-accent">
+                                INNOVATING TODAY, LEADING TOMORROW
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Address */}
+                    <a
+                        href={MAP_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${cardClass} flex items-center gap-5 p-6`}
+                    >
+                        <Shine />
+                        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white text-accent shadow-sm transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                            <MapPin size={20} className="group-hover:animate-bounce motion-reduce:animate-none" />
+                        </span>
+                        <div className="min-w-0">
+                            <p className="text-xs font-bold tracking-widest text-foreground-muted">
+                                VENUE ADDRESS
+                            </p>
+                            <p className="mt-1 text-sm md:text-base font-medium leading-relaxed text-foreground">
+                                {COLLEGE_ADDRESS}
+                            </p>
+                        </div>
+                    </a>
+
+                    {/* Email */}
+                    <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className={`${cardClass} flex items-center gap-5 p-6`}
+                    >
+                        <Shine />
+                        <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-white text-accent shadow-sm transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                            <Mail size={20} className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
+                        </span>
+                        <span className="min-w-0 break-all text-sm md:text-base font-medium text-foreground">
+                            {CONTACT_EMAIL}
+                        </span>
+                    </a>
+
+                    {/* Social links */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-4 mt-auto">
+                        <SocialButton icon={Instagram} label="INSTAGRAM" href={INSTAGRAM_URL} fill="group-hover:bg-pink-600" />
+                        <SocialButton icon={Linkedin} label="LINKEDIN" href={LINKEDIN_URL} fill="group-hover:bg-blue-700" />
+                    </div>
+                </motion.div>
+
+                {/* Map */}
+                <motion.div
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: 0.15 }}
+                    className="lg:col-span-2 relative min-h-[450px] overflow-hidden rounded-[40px]
+                    shadow-[0_0_50px_rgba(20,184,166,0.15)]"
+                >
+                    <iframe
+                        title="Jerusalem College of Engineering location"
+                        src={MAP_EMBED}
+                        className="absolute inset-0 h-full w-full border-0"
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                    />
+                </motion.div>
+            </div>
+        </section>
     );
 };
 
