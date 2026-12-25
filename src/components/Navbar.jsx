@@ -22,7 +22,7 @@ const Navbar = () => {
         setIsOpen(false);
     }, [location.pathname]);
 
-    // close the mobile menu with the Escape key
+    
     useEffect(() => {
         if (!isOpen) return;
         const onKey = (e) => e.key === 'Escape' && setIsOpen(false);
@@ -127,7 +127,7 @@ const Navbar = () => {
                                             />
                                         )}
                                         {!isActive && (
-                                            // soft pill that grows in, with a short line under the word
+                                            
                                             <>
                                                 <span className="absolute inset-0 scale-75 rounded-full bg-white opacity-0 shadow-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100" />
                                                 <span className="absolute bottom-1.5 left-1/2 h-0.5 w-0 -translate-x-1/2 rounded-full bg-accent transition-all duration-300 group-hover:w-5" />

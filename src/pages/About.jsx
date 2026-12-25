@@ -8,7 +8,7 @@ import { associationInfo, events } from '../data';
 import HudPanel from '../components/HudPanel';
 import SectionTitle from '../components/SectionTitle';
 
-// Same stats as the Home page
+
 const statItems = [
     { label: 'Members', value: 200, suffix: '+' },
     { label: 'Events conducted', value: 20, suffix: '+' },
@@ -185,7 +185,7 @@ const TimelineNode = ({ year, title, description, eventCount, categories, index 
     );
 };
 
-// Closing section: one simple box
+
 const ExploreBox = () => (
     <div className="container relative z-10">
         <motion.div

@@ -20,7 +20,7 @@ const MAP_EMBED =
 const cardClass =
     'group relative overflow-hidden rounded-3xl bg-white/60 border border-white/80 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-white/90 hover:shadow-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent no-underline';
 
-// Light streak that sweeps across a card on hover
+
 const Shine = () => (
     <span
         aria-hidden="true"

@@ -22,7 +22,6 @@ const Board = () => {
     const activeBatchInfo = boardMembers.find(b => b.batch === activeBatch);
     const activeMembers = activeBatchInfo?.members || [];
 
-    // 2026-2027 has the same faculty advisors as 2025-2026
     const activeAdvisors = facultyAdvisors[activeBatch]
         || (activeBatch === '2026-2027' ? facultyAdvisors['2025-2026'] : [])
         || [];
@@ -130,7 +129,7 @@ const Board = () => {
                                 className={`gcard w-[calc((100%-1rem)/2)] md:w-[calc((100%-3rem)/3)] ${threePerRow ? '' : 'lg:w-[calc((100%-4.5rem)/4)]'} p-4 md:p-6 text-center flex flex-col min-h-[330px]`}
                             >
                                 {member.fullPhoto ? (
-                                    // whole photo, with a blurred copy filling the sides
+                                    
                                     <div className="relative mb-5 h-72 w-full flex-none overflow-hidden rounded-2xl">
                                         <img src={member.photo} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl" />
                                         <img src={member.photo} alt={member.name} loading="lazy" className="relative h-full w-full object-contain" />

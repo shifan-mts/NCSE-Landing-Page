@@ -14,7 +14,7 @@ const CarouselSection = ({ title, subtitle, label, images }) => {
     const normalizedImages = images.map(normalizeImage);
     const total = normalizedImages.length;
 
-    // Moves to the next photo automatically; an arrow click restarts the timer
+    
     useEffect(() => {
         if (total < 2) return;
         const timer = setTimeout(() => setCurrentIndex((i) => (i + 1) % total), SLIDE_SECONDS * 1000);
@@ -33,7 +33,7 @@ const CarouselSection = ({ title, subtitle, label, images }) => {
         'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-transform hover:scale-105 md:h-[58px] md:w-[58px]';
     const smooth = { duration: 1, ease: [0.65, 0, 0.35, 1] };
 
-    // Faded photos at the sides
+    
     const sidePhoto = (image, side) => (
         <div className={`pointer-events-none absolute ${side} top-10 hidden h-[330px] w-[24%] overflow-hidden rounded-2xl opacity-40 lg:block`}>
             <AnimatePresence initial={false}>
